@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3d2e"/>
+      <stop offset="1" stop-color="#0a2f24"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#58a6ff"/>
+    </marker>
+    <marker id="rf" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#f778ba"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="460" fill="url(#bg)"/>
+  <text x="500" y="38" text-anchor="middle" fill="#e6edf3" font-size="24" font-weight="700">Long-Range LoRa Telemetry Link — System Architecture</text>
+  <text x="500" y="62" text-anchor="middle" fill="#8b949e" font-size="14">SX1276 (868 / 915 MHz) · STM32 host · UART command &amp; telemetry · half-duplex bidirectional</text>
+
+  <!-- UAV NODE -->
+  <g>
+    <rect x="40" y="95" width="300" height="300" rx="14" fill="url(#board)" stroke="#2ea043" stroke-width="2"/>
+    <text x="190" y="122" text-anchor="middle" fill="#7ee787" font-size="16" font-weight="700">AIRBORNE NODE (UAV)</text>
+
+    <rect x="70" y="150" width="110" height="60" rx="8" fill="#161b22" stroke="#8b949e"/>
+    <text x="125" y="176" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">STM32</text>
+    <text x="125" y="194" text-anchor="middle" fill="#8b949e" font-size="10">Cortex-M0+</text>
+
+    <rect x="200" y="150" width="110" height="60" rx="8" fill="#161b22" stroke="#f778ba"/>
+    <text x="255" y="176" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">SX1276</text>
+    <text x="255" y="194" text-anchor="middle" fill="#8b949e" font-size="10">LoRa modem</text>
+
+    <rect x="70" y="250" width="110" height="55" rx="8" fill="#161b22" stroke="#8b949e"/>
+    <text x="125" y="274" text-anchor="middle" fill="#e6edf3" font-size="12">Flight Ctrl</text>
+    <text x="125" y="292" text-anchor="middle" fill="#8b949e" font-size="10">UART / MAVLink</text>
+
+    <rect x="200" y="250" width="110" height="55" rx="8" fill="#161b22" stroke="#8b949e"/>
+    <text x="255" y="274" text-anchor="middle" fill="#e6edf3" font-size="12">3V3 LDO</text>
+    <text x="255" y="292" text-anchor="middle" fill="#8b949e" font-size="10">power</text>
+
+    <!-- SPI link -->
+    <line x1="180" y1="180" x2="200" y2="180" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="190" y="145" text-anchor="middle" fill="#58a6ff" font-size="10">SPI</text>
+    <line x1="125" y1="210" x2="125" y2="250" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="150" y="235" text-anchor="middle" fill="#58a6ff" font-size="10">UART</text>
+
+    <!-- antenna -->
+    <line x1="310" y1="180" x2="330" y2="180" stroke="#f778ba" stroke-width="2"/>
+    <path d="M330,165 L330,195 M330,180 L345,170 M330,180 L345,190" stroke="#f778ba" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- RF CHANNEL -->
+  <g>
+    <text x="500" y="215" text-anchor="middle" fill="#f778ba" font-size="14" font-weight="700">RF LINK</text>
+    <text x="500" y="235" text-anchor="middle" fill="#8b949e" font-size="12">LoRa CSS · SF7–SF12</text>
+    <text x="500" y="253" text-anchor="middle" fill="#8b949e" font-size="12">BW 125 kHz · +20 dBm</text>
+    <line x1="360" y1="180" x2="640" y2="180" stroke="#f778ba" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#rf)" marker-start="url(#rf)"/>
+    <text x="500" y="172" text-anchor="middle" fill="#f778ba" font-size="11">up to ~10 km LOS (target)</text>
+    <path d="M420,175 q10,-14 20,0 M450,175 q15,-20 30,0 M540,175 q-15,20 -30,0 M580,175 q-10,14 -20,0" stroke="#f778ba" stroke-width="1.2" fill="none" opacity="0.6"/>
+  </g>
+
+  <!-- GROUND NODE -->
+  <g>
+    <rect x="660" y="95" width="300" height="300" rx="14" fill="url(#board)" stroke="#2ea043" stroke-width="2"/>
+    <text x="810" y="122" text-anchor="middle" fill="#7ee787" font-size="16" font-weight="700">GROUND STATION</text>
+
+    <rect x="690" y="150" width="110" height="60" rx="8" fill="#161b22" stroke="#f778ba"/>
+    <text x="745" y="176" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">SX1276</text>
+    <text x="745" y="194" text-anchor="middle" fill="#8b949e" font-size="10">LoRa modem</text>
+
+    <rect x="820" y="150" width="110" height="60" rx="8" fill="#161b22" stroke="#8b949e"/>
+    <text x="875" y="176" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">STM32</text>
+    <text x="875" y="194" text-anchor="middle" fill="#8b949e" font-size="10">Cortex-M0+</text>
+
+    <rect x="690" y="250" width="110" height="55" rx="8" fill="#161b22" stroke="#8b949e"/>
+    <text x="745" y="274" text-anchor="middle" fill="#e6edf3" font-size="12">USB-UART</text>
+    <text x="745" y="292" text-anchor="middle" fill="#8b949e" font-size="10">CP2102</text>
+
+    <rect x="820" y="250" width="110" height="55" rx="8" fill="#161b22" stroke="#8b949e"/>
+    <text x="875" y="274" text-anchor="middle" fill="#e6edf3" font-size="12">GCS / PC</text>
+    <text x="875" y="292" text-anchor="middle" fill="#8b949e" font-size="10">telemetry UI</text>
+
+    <line x1="820" y1="180" x2="800" y2="180" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="810" y="145" text-anchor="middle" fill="#58a6ff" font-size="10">SPI</text>
+    <line x1="745" y1="210" x2="745" y2="250" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="800" y1="277" x2="820" y2="277" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <line x1="690" y1="180" x2="670" y2="180" stroke="#f778ba" stroke-width="2"/>
+    <path d="M670,165 L670,195 M670,180 L655,170 M670,180 L655,190" stroke="#f778ba" stroke-width="2" fill="none"/>
+  </g>
+
+  <text x="500" y="435" text-anchor="middle" fill="#8b949e" font-size="12">V1 hardware validated on bench · Field range campaign &amp; V2 4-layer respin in progress</text>
+</svg>

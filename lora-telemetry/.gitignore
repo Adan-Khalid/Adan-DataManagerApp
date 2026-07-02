@@ -1,0 +1,26 @@
+# KiCad
+*-backups/
+*.kicad_pcb-bak
+*.kicad_sch-bak
+fp-info-cache
+*.net
+_autosave-*
+
+# Gerber / fab outputs (regenerated)
+gerbers/*.zip
+*.gbr
+*.drl
+
+# Build artifacts (STM32 firmware)
+build/
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+*.d
+
+# Editors / OS
+.vscode/
+.DS_Store
+Thumbs.db

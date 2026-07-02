@@ -1,0 +1,15 @@
+Ref,Qty,Value,Package,Description
+U1,1,SX1276,QFN-28,LoRa transceiver 137-1020 MHz
+U2,1,STM32 Cortex-M0+,LQFP-48,Host microcontroller
+U3,1,3V3 LDO,SOT-23-5,Low-dropout regulator (5V->3V3)
+Y1,1,TCXO 32 MHz,3225,Temperature-compensated oscillator
+J1,1,SMA edge,SMA,50 ohm RF antenna connector
+J2,1,2x8 header,2.54mm,Host UART/SPI/power header
+L1,1,tuned,0402,Series inductor - pi match
+C1,1,tuned,0402,Shunt cap - pi match
+C2,1,tuned,0402,Shunt cap - pi match
+Cc,1,100pF,0402,RF DC-blocking cap
+C3-C10,8,100nF,0402,Decoupling
+C11,1,10uF,0805,Bulk decoupling
+R1-R2,2,10k,0402,Pull-ups
+D1,1,LED,0603,Status indicator
